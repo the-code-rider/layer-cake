@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  />
+  <title>Layered Canvas — Experimental</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Canvas stack -->
+    <div id="stage" aria-label="Canvas layers"></div>
+
+    <!-- Bottom Controls -->
+    <div id="controls" role="toolbar" aria-label="Layer controls">
+      <div class="left">
+        <button id="addLayerBtn" class="btn" title="Add layer">＋ Add layer</button>
+        <button id="moveUpBtn" class="btn" title="Move selected layer up">⬆ Up</button>
+        <button id="moveDownBtn" class="btn" title="Move selected layer down">⬇ Down</button>
+        <button id="deleteLayerBtn" class="btn danger" title="Delete selected layer">🗑 Delete</button>
+      </div>
+      <div class="right">
+        <label class="select-wrap" title="Choose active layer">
+          <span>Active layer:</span>
+          <select id="layerSelect" aria-label="Active layer"></select>
+        </label>
+
+        <!-- Per-layer visibility -->
+        <label class="toggle-wrap" title="Toggle visibility for active layer">
+          <input id="visibleToggle" type="checkbox" />
+          <span>Visible</span>
+        </label>
+
+        <!-- Per-layer opacity -->
+        <label class="range-wrap" title="Opacity for active layer">
+          <span>Opacity</span>
+          <input id="opacityRange" type="range" min="0" max="1" step="0.01" value="1" />
+          <output id="opacityOut">1.00</output>
+        </label>
+
+        <span id="fps" class="fps" aria-live="polite">FPS: —</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
